@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="lake">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Xin Yin (Shawn) | Harbin Institute of Technology</title>
   <meta name="description" content="Xin Yin (Shawn; 尹鑫), M.Eng. student in Control Engineering at Harbin Institute of Technology. Vision-and-language navigation, embodied AI, and multimodal agents.">
   <meta name="author" content="Xin Yin">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="theme-color" content="#e9f7ff">
   <link rel="canonical" href="https://hit-jiangshuwan.github.io/">
   <meta property="og:title" content="Xin Yin (Shawn) | Harbin Institute of Technology">
   <meta property="og:description" content="Xin Yin (Shawn; 尹鑫), M.Eng. student in Control Engineering at Harbin Institute of Technology. Vision-and-language navigation, embodied AI, and multimodal agents.">
@@ -14,9 +14,18 @@
   <meta property="og:type" content="profile">
   <meta property="og:image" content="https://hit-jiangshuwan.github.io/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="images/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" type="image/svg+xml" href="images/field/ball.svg">
+  <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/field/scout.webp" as="image">
+  <script>
+    // Read the two display preferences before first paint. Storage is optional.
+    try {
+      if (localStorage.getItem("xin.lang") === "zh-CN") document.documentElement.lang = "zh-CN";
+      if (localStorage.getItem("xin.scene") === "clear") document.documentElement.dataset.scene = "clear";
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/css/field.css">
+  <script src="assets/js/field.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,163 +50,182 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#about">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-hidden="true">
-      <label class="nav-burger" for="nav-toggle">
-        <span class="sr-only">Menu</span>
-        <i></i>
-      </label>
-      <nav class="site-nav" id="site-nav" aria-label="Sections">
-        <a href="#about" aria-current="true">About</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
-      </nav>
+  <div class="view" aria-hidden="true"></div>
+  <a class="skip" href="#about"><span lang="en">Skip to profile</span><span lang="zh-CN">跳到个人简介</span></a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 12l7-7 7 7M12 5v15"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-loc" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 28"><path d="M12 0C13.8 9.6 15.5 12 24 14c-8.5 2-10.2 4.4-12 14C10.2 18.4 8.5 16 0 14 8.5 12 10.2 9.6 12 0" fill="currentColor"/></symbol>
+  </svg>
+  <header id="top">
+    <div class="wrap toolbar">
       <a class="brand" href="#about">
-        <strong>Xin Yin</strong>
-        <span>尹鑫</span>
+        <img src="images/field/ball.svg" width="39" height="39" alt="">
+        Xin Yin
       </a>
+      <nav aria-label="Sections" id="sections">
+        <a href="#about" aria-current="location"><span lang="en">About</span><span lang="zh-CN">关于我</span></a>
+        <a href="#education"><span lang="en">Education</span><span lang="zh-CN">教育背景</span></a>
+        <a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">实习经历</span></a>
+        <a href="#publications"><span lang="en">Publications</span><span lang="zh-CN">论文发表</span></a>
+      </nav>
+      <div class="actions">
+        <button type="button" id="language" title="切换至中文">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M2 5h12M8 2v3M4 8q2 5 7 7M12 5c-.8 5-4 10-10 13M12 21l5-13 5 13M14 17h6"/>
+          </svg>
+          <span lang="en">中文</span><span lang="zh-CN">EN</span>
+        </button>
+        <span class="rule" aria-hidden="true"></span>
+        <button type="button" id="scenery" aria-label="Transparent background" title="Use a transparent background" aria-pressed="false">
+          <svg class="icon lake" aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="2.5" y="3.5" width="19" height="17" rx="4"/>
+            <circle cx="8" cy="9" r="1.6"/><path d="m3 17 4-4a1.5 1.5 0 0 1 2 0l3 3m-2-2 4.5-4.5a1.5 1.5 0 0 1 2.2 0l4.8 5.2"/>
+          </svg>
+          <svg class="icon clear" aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3.5"/>
+            <path d="M4 4h5v5H3V7zm11-1h3l3 2v4h-6zM9 9h6v6H9zm-6 6h6v6H5l-2-3zm12 0h6v4l-2 2h-4z" stroke="none" fill="currentColor" opacity=".65"/>
+          </svg>
+        </button>
+        <button type="button" id="menu" aria-expanded="false" aria-controls="sections" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="about" aria-labelledby="about-title">
-      <div class="hero-top">
-        <img class="portrait" src="images/profile.jpg" width="400" height="533" alt="Portrait of Xin Yin">
-        <div class="hero-copy">
-          <p class="kicker">
-            <a class="kicker-mark" href="https://en.hit.edu.cn/">
-              <img src="images/logos/hit-emblem-ink.png" width="678" height="678" alt="">
-              <span>Harbin Institute of Technology</span>
-            </a>
-          </p>
-          <h1 id="about-title">Xin Yin</h1>
-          <p class="alias">Shawn · <span class="zh-name">尹鑫</span></p>
-          <p class="role">M.Eng. student, Control Engineering</p>
-          <ul class="contacts">
-            <li><a href="mailto:2192923376@qq.com">2192923376@qq.com</a></li>
-            <li><a href="https://github.com/HIT-JiangShuwan">GitHub</a></li>
-            <li><a href="https://en.hit.edu.cn/">Harbin</a></li>
-          </ul>
+  <main class="wrap">
+    <section id="about" class="glass" aria-labelledby="person">
+      <div class="intro">
+        <div class="identity">
+          <div class="portrait">
+            <img src="images/profile.jpg" alt="Xin Yin" width="400" height="533">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" fill="#ffda4c" stroke="#fff" stroke-width="3"/>
+              <path d="m22.5 7-12 15 8.5-.5L16.8 33 30 17l-8.8.5z" fill="#243550" stroke="#243550" stroke-linejoin="round" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div class="details">
+            <h1 id="person"><span class="name">Xin Yin<svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffd443" d="M1 10C32 1 156-5 216 7q8 3-1 5C131 3 62 14 6 17c-6 1-9-5-5-7"/></svg></span> <span class="han">尹鑫</span></h1>
+            <p class="role"><span lang="en">M.Eng. Student in Control Engineering</span><span lang="zh-CN">控制工程硕士研究生</span></p>
+            <a class="school" href="https://en.hit.edu.cn/"><span lang="en">Harbin Institute of Technology</span><span lang="zh-CN">哈尔滨工业大学</span></a>
+          </div>
+        </div>
+        <div class="bio">
+          <p lang="en">Hi, I’m <strong>Shawn</strong>. I study how robots use natural language instructions to find their way. My research focuses on <strong>vision-and-language navigation</strong> <span class="abbr">(VLN / VLN-CE)</span>, <strong>embodied AI</strong>, and <strong>multimodal agents</strong>.</p>
+          <p lang="zh-CN">我是<strong>尹鑫（Shawn）</strong>，本科就读于哈工大自动化类。我研究如何让机器人听懂自然语言指令并找到目的地，关注<strong>视觉语言导航</strong><span class="abbr">（VLN / VLN-CE）</span>、<strong>具身智能</strong>与<strong>多模态智能体</strong>。</p>
+        </div>
+        <div class="contacts">
+          <a href="mailto:2192923376@qq.com" class="mail">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3.5"/><path d="m3 6 7.3 5.4q1.7 1.3 3.4 0L21 6"/></svg>
+            2192923376@qq.com
+          </a>
+          <a href="https://github.com/HIT-JiangShuwan" class="github">
+            <svg width="20" height="20" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .6a11.75 11.75 0 0 0-3.71 22.9c.59.11.8-.25.8-.56l-.01-2.19c-3.28.71-3.97-1.39-3.97-1.39-.54-1.37-1.31-1.73-1.31-1.73-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.76 1.28 3.43.98.11-.76.41-1.28.75-1.57-2.61-.3-5.36-1.31-5.36-5.82 0-1.29.46-2.34 1.21-3.16-.12-.3-.52-1.5.11-3.12 0 0 .99-.32 3.23 1.2A11 11 0 0 1 12 6.23c1 0 2.01.13 2.95.4 2.24-1.52 3.22-1.2 3.22-1.2.64 1.62.24 2.82.12 3.12a4.5 4.5 0 0 1 1.21 3.16c0 4.53-2.76 5.52-5.39 5.82.43.36.8 1.07.8 2.17l-.01 3.24c0 .31.21.68.81.56A11.75 11.75 0 0 0 12 .6Z"/></svg>
+            <span>GitHub</span>
+            <svg class="icon small" aria-hidden="true"><use href="#i-out"/></svg>
+          </a>
+          <span class="place"><svg class="icon" aria-hidden="true"><use href="#i-loc"/></svg><span lang="en">Harbin, China</span><span lang="zh-CN">中国 · 哈尔滨</span></span>
         </div>
       </div>
-
-      <div class="bio">
-        <p>
-          I am Xin Yin (Shawn; Chinese name 尹鑫), a master's student in Control Engineering at
-          <a class="name-link" href="https://en.hit.edu.cn/">Harbin Institute of Technology</a>
-          (2026–2029). I received my B.E. in Automation from HIT (2022–2026).
-        </p>
-        <p>
-          I work on vision-and-language navigation (VLN / VLN-CE), embodied AI, and multimodal agents, with a focus on robots that follow natural-language instructions. I interned at the
-          <a class="name-link" href="https://www.x-humanoid.com/">Beijing Innovation Center of Humanoid Robotics</a>
-          in Beijing and
-          <a class="name-link" href="https://www.lumosbot.tech/">Lumos Robotics</a>
-          in Shenzhen.
-        </p>
+      <div class="art" aria-hidden="true">
+        <img src="images/field/scout.webp" width="1536" height="1024" alt="" fetchpriority="high">
+        <svg class="glint g1"><use href="#i-star"/></svg><svg class="glint g2"><use href="#i-star"/></svg>
+        <svg class="glint g3"><use href="#i-star"/></svg><svg class="glint g4"><use href="#i-star"/></svg>
       </div>
     </section>
 
-    <section class="section" id="education" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <div class="rows">
-        <article class="row row-logo">
-          <p class="when">2026–2029</p>
-          <a class="mark hit-mark" href="https://en.hit.edu.cn/">
-            <img src="images/logos/hit-logo-ink.png" width="2914" height="678" alt="Harbin Institute of Technology">
-          </a>
-          <div>
-            <h3>M.Eng. in Control Engineering</h3>
-            <p class="sub">Harbin Institute of Technology</p>
+    <section id="education" class="glass panel" aria-labelledby="education-title">
+      <h2 id="education-title">
+        <svg class="illustration" viewBox="0 0 48 44" aria-hidden="true">
+          <path fill="#568cef" d="m10 18 3 15q15 5 26-6l-3-14z"/>
+          <path fill="#3162bd" stroke="none" d="m27 22 9-6 2 10q-3 4-9 6z"/>
+          <path fill="#79bdff" d="M2 20 21 6l24 6-20 15z"/>
+          <path stroke-width="2.2" d="m24 16 11 3 1.5 12" fill="none"/>
+          <path fill="#ffcb40" d="M36 28q-3 0-3 10l7.7-1.5Q39 28 36 28Z"/>
+          <circle cx="23" cy="16" r="2.7" fill="#ffdb5b"/>
+        </svg>
+        <span lang="en">Education</span><span lang="zh-CN">教育背景</span>
+      </h2>
+      <div class="list">
+        <article class="entry">
+          <img class="hit mark" src="images/logos/hit-emblem-ink.png" alt="" width="48" height="48">
+          <div class="study">
+            <p class="dates">2026–2029</p>
+            <h3><span lang="en">M.Eng. in Control Engineering</span><span lang="zh-CN">控制工程硕士</span></h3>
+            <a class="sub" href="https://en.hit.edu.cn/"><span lang="en">Harbin Institute of Technology</span><span lang="zh-CN">哈尔滨工业大学</span></a>
           </div>
         </article>
-        <article class="row row-logo">
-          <p class="when">2022–2026</p>
-          <a class="mark hit-mark" href="https://en.hit.edu.cn/">
-            <img src="images/logos/hit-logo-ink.png" width="2914" height="678" alt="Harbin Institute of Technology">
-          </a>
-          <div>
-            <h3>B.E. in Automation</h3>
-            <p class="sub">Harbin Institute of Technology</p>
+        <article class="entry">
+          <img class="hit mark" src="images/logos/hit-emblem-ink.png" alt="" width="48" height="48">
+          <div class="study">
+            <p class="dates">2022–2026</p>
+            <h3><span lang="en">B.E. in Automation</span><span lang="zh-CN">自动化类工学学士</span></h3>
+            <a class="sub" href="https://en.hit.edu.cn/"><span lang="en">Harbin Institute of Technology</span><span lang="zh-CN">哈尔滨工业大学</span></a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
-      <div class="rows">
-        <article class="row row-logo row-org">
-          <p class="when">Intern</p>
-          <a class="mark org-mark" href="https://www.x-humanoid.com/">
-            <img src="images/logos/x-humanoid-logo-clean.png" width="1016" height="284" alt="Beijing Innovation Center of Humanoid Robotics">
-          </a>
+    <section id="experience" class="glass panel" aria-labelledby="experience-title">
+      <h2 id="experience-title">
+        <svg class="illustration" viewBox="0 0 48 44" aria-hidden="true">
+          <g transform="rotate(6 24 22)">
+            <path d="M16 14V9q0-4 4-4h8q4 0 4 4v5h-5V9h-6v5Z" fill="#e9a055"/>
+            <rect x="5" y="12" width="38" height="27" rx="5" fill="#f5a443"/>
+            <path d="M5 18v-2q0-5 5-5h28q5 0 5 5v3q0 7-19 7T5 18Z" fill="#ffd461"/>
+            <path d="M13 12v26m22-26v26" opacity=".5" stroke-width="1.8"/>
+            <rect x="20" y="22" width="8" height="8" rx="2" fill="#fff3cb"/>
+          </g>
+        </svg>
+        <span lang="en">Experience</span><span lang="zh-CN">实习经历</span>
+      </h2>
+      <div class="list">
+        <article class="entry">
+          <div class="mark xhuman"><img src="images/logos/x-humanoid-logo-clean.png" alt=""></div>
           <div>
-            <h3><a href="https://www.x-humanoid.com/">Beijing Innovation Center of Humanoid Robotics</a></h3>
-            <p class="sub">Beijing</p>
+            <h3><a href="https://www.x-humanoid.com/"><span lang="en">Beijing Innovation Center of Humanoid Robotics</span><span lang="zh-CN">北京人形机器人创新中心</span> <svg class="icon small" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
+            <p class="sub"><span lang="en">Intern</span><span lang="zh-CN">实习生</span><span class="sep">·</span><span lang="en">Beijing</span><span lang="zh-CN">北京</span></p>
           </div>
         </article>
-        <article class="row row-logo row-org">
-          <p class="when">Intern</p>
-          <a class="mark org-mark" href="https://www.lumosbot.tech/">
-            <img src="images/logos/lumos-logo-ink.svg" alt="Lumos Robotics">
-          </a>
+        <article class="entry">
+          <div class="mark lumos"><img src="images/logos/lumos-logo-ink.svg" alt=""></div>
           <div>
-            <h3><a href="https://www.lumosbot.tech/">Lumos Robotics</a></h3>
-            <p class="sub">Shenzhen</p>
+            <h3><a href="https://www.lumosbot.tech/"><span lang="en">Lumos Robotics</span><span lang="zh-CN">鹿明机器人</span> <svg class="icon small" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
+            <p class="sub"><span lang="en">Intern</span><span lang="zh-CN">实习生</span><span class="sep">·</span><span lang="en">Shenzhen</span><span lang="zh-CN">深圳</span></p>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="publications" aria-labelledby="publications-title">
-      <h2 id="publications-title">Publications</h2>
-      <div class="prose quiet">
-        <p>Selected papers will be listed here as they become available.</p>
-      </div>
+    <section id="publications" class="glass panel" aria-labelledby="publications-title">
+      <h2 id="publications-title">
+        <svg class="illustration" viewBox="0 0 48 44" aria-hidden="true">
+          <g transform="rotate(-8 24 22)">
+            <path fill="#66c9bc" d="M39 5H14a5 5 0 0 0-5 5v25a5 5 0 0 0 5 5h25Z"/>
+            <path fill="#fff8e8" d="M39 32H13a4 4 0 0 0 0 8h26q-3-4 0-8Z"/>
+            <path d="M16 6v25m6-12h10m-10 4h6" stroke-width="2"/>
+            <path fill="#ffda51" d="M26 5v10l4-3 4 3V5Z"/>
+          </g>
+        </svg>
+        <span lang="en">Publications</span><span lang="zh-CN">论文发表</span>
+      </h2>
+      <p class="coming"><span lang="en">I’ll share my selected papers here as they become available.</span><span lang="zh-CN">论文发表后，我会在这里分享代表作。</span></p>
+      <svg class="trail" viewBox="0 0 320 88" aria-hidden="true">
+        <path d="M4 71C61 36 73 76 126 52c69-31 16-65 4-29-12 38 59 73 140 23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-dasharray="4 8" stroke-width="2.5"/>
+        <g stroke="#253752" stroke-width="2.3" stroke-linejoin="round">
+          <path d="m247 34 61-24-23 47-12-15-9 11-1-15z" fill="#e9f6fe"/>
+          <path d="m263 38 45-28-35 32-9 11Z" fill="#79beef"/>
+          <path d="m273 42 35-32-23 47Z" fill="#a7dcff"/>
+        </g>
+      </svg>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>Xin Yin · 尹鑫 · Harbin Institute of Technology</p>
+  <footer class="wrap">
+    <p><img src="images/field/ball.svg" alt="" width="22" height="22"> Xin Yin <span>·</span> 尹鑫</p>
+    <a href="#about"><span lang="en">Back to top</span><span lang="zh-CN">返回顶部</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
   </footer>
-
-  <script>
-    (function () {
-      var toggle = document.getElementById("nav-toggle");
-      var burger = document.querySelector(".nav-burger");
-      var links = Array.prototype.slice.call(document.querySelectorAll(".site-nav a"));
-      if (toggle && burger) {
-        var sync = function () {
-          burger.setAttribute("aria-expanded", toggle.checked ? "true" : "false");
-        };
-        sync();
-        toggle.addEventListener("change", sync);
-        links.forEach(function (link) {
-          link.addEventListener("click", function () {
-            toggle.checked = false;
-            sync();
-          });
-        });
-      }
-      if (!("IntersectionObserver" in window)) return;
-      var sections = links.map(function (link) {
-        return document.querySelector(link.getAttribute("href"));
-      }).filter(Boolean);
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          links.forEach(function (link) { link.removeAttribute("aria-current"); });
-          var active = links.find(function (link) {
-            return link.getAttribute("href") === "#" + entry.target.id;
-          });
-          if (active) active.setAttribute("aria-current", "true");
-        });
-      }, { rootMargin: "-40% 0px -50% 0px", threshold: 0 });
-      sections.forEach(function (section) { observer.observe(section); });
-    })();
-  </script>
 </body>
 </html>

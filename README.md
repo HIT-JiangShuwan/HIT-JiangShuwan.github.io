@@ -10,11 +10,12 @@ The published homepage is the static `index.html` (GitHub Pages serves the repos
 
 | What | Where |
 | --- | --- |
-| Homepage | `index.html`, `assets/css/site.css` |
+| Homepage | `index.html`, `assets/css/field.css`, `assets/js/field.js` |
 | Name, email, sidebar | `_config.yml` |
 | About / CV source | `_pages/about.md`, `_pages/cv.md` |
 | Publications | `_publications/` |
 | Projects | `_portfolio/` |
 | Portrait | `images/profile.jpg` |
 | Internship logos | `images/logos/` |
-| Fonts | `assets/fonts/` (OFL, see `assets/fonts/OFL.txt`) |
+| Artwork and favicon | `images/field/` |
+| Fonts | `assets/fonts/` (see `OFL.txt` and `Nunito-OFL.txt`) |
