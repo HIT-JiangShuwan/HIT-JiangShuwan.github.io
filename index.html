@@ -1,22 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" data-scene="lake">
+<html lang="en" data-scene="sky">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Xin Yin (Shawn) | Harbin Institute of Technology</title>
   <meta name="description" content="Xin Yin (Shawn; 尹鑫), M.Eng. student in Control Engineering at Harbin Institute of Technology. Vision-and-language navigation, embodied AI, and multimodal agents.">
   <meta name="author" content="Xin Yin">
-  <meta name="theme-color" content="#e9f7ff">
+  <meta name="theme-color" content="#061328">
   <link rel="canonical" href="https://hit-jiangshuwan.github.io/">
   <meta property="og:title" content="Xin Yin (Shawn) | Harbin Institute of Technology">
   <meta property="og:description" content="Xin Yin (Shawn; 尹鑫), M.Eng. student in Control Engineering at Harbin Institute of Technology. Vision-and-language navigation, embodied AI, and multimodal agents.">
   <meta property="og:url" content="https://hit-jiangshuwan.github.io/">
   <meta property="og:type" content="profile">
-  <meta property="og:image" content="https://hit-jiangshuwan.github.io/images/og-image.png">
+  <meta property="og:image" content="https://hit-jiangshuwan.github.io/images/field/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Xin Yin (Shawn) · Harbin Institute of Technology">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="images/field/ball.svg">
+  <link rel="icon" type="image/svg+xml" href="images/field/eclipse.svg">
   <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/field/scout.webp" as="image">
+  <link rel="preload" href="images/field/shiny-rayquaza.png" as="image">
   <script>
     // Read the two display preferences before first paint. Storage is optional.
     try {
@@ -24,8 +27,8 @@
       if (localStorage.getItem("xin.scene") === "clear") document.documentElement.dataset.scene = "clear";
     } catch {}
   </script>
-  <link rel="stylesheet" href="assets/css/field.css">
-  <script src="assets/js/field.js" defer></script>
+  <link rel="stylesheet" href="assets/css/field.css?v=sky">
+  <script src="assets/js/field.js?v=sky" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,6 +54,7 @@
 </head>
 <body>
   <div class="view" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <a class="skip" href="#about"><span lang="en">Skip to profile</span><span lang="zh-CN">跳到个人简介</span></a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 12l7-7 7 7M12 5v15"/></symbol>
@@ -61,7 +65,7 @@
   <header id="top">
     <div class="wrap toolbar">
       <a class="brand" href="#about">
-        <img src="images/field/ball.svg" width="39" height="39" alt="">
+        <img src="images/field/eclipse.svg" width="39" height="39" alt="">
         Xin Yin
       </a>
       <nav aria-label="Sections" id="sections">
@@ -79,13 +83,20 @@
         </button>
         <span class="rule" aria-hidden="true"></span>
         <button type="button" id="scenery" aria-label="Transparent background" title="Use a transparent background" aria-pressed="false">
-          <svg class="icon lake" aria-hidden="true" viewBox="0 0 24 24">
+          <svg class="icon landscape" aria-hidden="true" viewBox="0 0 24 24">
             <rect x="2.5" y="3.5" width="19" height="17" rx="4"/>
             <circle cx="8" cy="9" r="1.6"/><path d="m3 17 4-4a1.5 1.5 0 0 1 2 0l3 3m-2-2 4.5-4.5a1.5 1.5 0 0 1 2.2 0l4.8 5.2"/>
           </svg>
           <svg class="icon clear" aria-hidden="true" viewBox="0 0 24 24">
             <rect x="3" y="3" width="18" height="18" rx="3.5"/>
             <path d="M4 4h5v5H3V7zm11-1h3l3 2v4h-6zM9 9h6v6H9zm-6 6h6v6H5l-2-3zm12 0h6v4l-2 2h-4z" stroke="none" fill="currentColor" opacity=".65"/>
+          </svg>
+        </button>
+        <button type="button" id="motion" aria-label="Pause sky animation" title="Pause sky animation" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path class="pause" d="M9.5 8.7v6.6m5-6.6v6.6"/>
+            <path class="play" d="m10 8.5 5.5 3.5-5.5 3.5z" stroke-width="1.5" fill="currentColor"/>
           </svg>
         </button>
         <button type="button" id="menu" aria-expanded="false" aria-controls="sections" aria-label="Menu">
@@ -96,18 +107,14 @@
   </header>
 
   <main class="wrap">
-    <section id="about" class="glass" aria-labelledby="person">
+    <section id="about" aria-labelledby="person">
       <div class="intro">
         <div class="identity">
           <div class="portrait">
-            <img src="images/profile.jpg" alt="Xin Yin" width="400" height="533">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <circle cx="20" cy="20" r="18" fill="#ffda4c" stroke="#fff" stroke-width="3"/>
-              <path d="m22.5 7-12 15 8.5-.5L16.8 33 30 17l-8.8.5z" fill="#243550" stroke="#243550" stroke-linejoin="round" stroke-width="1.3"/>
-            </svg>
+            <img src="images/field/profile.webp" alt="Xin Yin" width="910" height="910">
           </div>
           <div class="details">
-            <h1 id="person"><span class="name">Xin Yin<svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffd443" d="M1 10C32 1 156-5 216 7q8 3-1 5C131 3 62 14 6 17c-6 1-9-5-5-7"/></svg></span> <span class="han">尹鑫</span></h1>
+            <h1 id="person"><span class="name">Xin Yin</span> <span class="han">尹鑫</span></h1>
             <p class="role"><span lang="en">M.Eng. Student in Control Engineering</span><span lang="zh-CN">控制工程硕士研究生</span></p>
             <a class="school" href="https://en.hit.edu.cn/"><span lang="en">Harbin Institute of Technology</span><span lang="zh-CN">哈尔滨工业大学</span></a>
           </div>
@@ -130,21 +137,33 @@
         </div>
       </div>
       <div class="art" aria-hidden="true">
-        <img src="images/field/scout.webp" width="1536" height="1024" alt="" fetchpriority="high">
-        <svg class="glint g1"><use href="#i-star"/></svg><svg class="glint g2"><use href="#i-star"/></svg>
-        <svg class="glint g3"><use href="#i-star"/></svg><svg class="glint g4"><use href="#i-star"/></svg>
+        <svg class="atlas" viewBox="0 0 500 500" fill="none">
+          <g stroke="currentColor">
+            <circle cx="250" cy="250" r="205" opacity=".55"/>
+            <circle cx="250" cy="250" r="198" stroke-width="3" stroke-dasharray="1 12.0" opacity=".60"/>
+            <circle cx="250" cy="250" r="173" opacity=".28"/>
+            <path d="M45 250A205 205 0 0 1 142 76M370 84a205 205 0 0 1 85 166M370 416a205 205 0 0 1-120 39" stroke-width="2"/>
+            <ellipse cx="250" cy="250" rx="275" ry="100" transform="rotate(-28 250 250)" opacity=".75"/>
+            <ellipse cx="250" cy="250" rx="263" ry="113" transform="rotate(-31 250 250)" opacity=".36" stroke-dasharray="3 6"/>
+            <path d="M250 26v35M250 439v35M26 250h35m378 0h35"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="142" cy="76" r="3"/><circle cx="370" cy="416" r="3"/>
+            <circle cx="455" cy="250" r="3"/><circle cx="250" cy="45" r="3"/>
+            <circle cx="78" cy="362" r="4"/><circle cx="422" cy="138" r="4"/>
+          </g>
+          <use href="#i-star" x="360" y="72" width="20" height="24"/>
+          <use href="#i-star" x="34" y="237" width="22" height="26"/>
+          <use href="#i-star" x="244" y="448" width="12" height="14"/>
+        </svg>
+        <img src="images/field/shiny-rayquaza.png" width="475" height="475" alt="" fetchpriority="high">
       </div>
     </section>
 
     <section id="education" class="glass panel" aria-labelledby="education-title">
       <h2 id="education-title">
-        <svg class="illustration" viewBox="0 0 48 44" aria-hidden="true">
-          <path fill="#568cef" d="m10 18 3 15q15 5 26-6l-3-14z"/>
-          <path fill="#3162bd" stroke="none" d="m27 22 9-6 2 10q-3 4-9 6z"/>
-          <path fill="#79bdff" d="M2 20 21 6l24 6-20 15z"/>
-          <path stroke-width="2.2" d="m24 16 11 3 1.5 12" fill="none"/>
-          <path fill="#ffcb40" d="M36 28q-3 0-3 10l7.7-1.5Q39 28 36 28Z"/>
-          <circle cx="23" cy="16" r="2.7" fill="#ffdb5b"/>
+        <svg class="illustration" viewBox="0 0 48 46" aria-hidden="true">
+          <path d="m3 18 21-10 21 10-21 10zM11 22v11q13 8 26 0V22M44 19v14m-2.5 5L44 33l2 5"/>
         </svg>
         <span lang="en">Education</span><span lang="zh-CN">教育背景</span>
       </h2>
@@ -170,14 +189,8 @@
 
     <section id="experience" class="glass panel" aria-labelledby="experience-title">
       <h2 id="experience-title">
-        <svg class="illustration" viewBox="0 0 48 44" aria-hidden="true">
-          <g transform="rotate(6 24 22)">
-            <path d="M16 14V9q0-4 4-4h8q4 0 4 4v5h-5V9h-6v5Z" fill="#e9a055"/>
-            <rect x="5" y="12" width="38" height="27" rx="5" fill="#f5a443"/>
-            <path d="M5 18v-2q0-5 5-5h28q5 0 5 5v3q0 7-19 7T5 18Z" fill="#ffd461"/>
-            <path d="M13 12v26m22-26v26" opacity=".5" stroke-width="1.8"/>
-            <rect x="20" y="22" width="8" height="8" rx="2" fill="#fff3cb"/>
-          </g>
+        <svg class="illustration" viewBox="0 0 48 46" aria-hidden="true">
+          <rect x="4" y="13" width="40" height="27" rx="5"/><path d="M16 13V9q0-3 3-3h10q3 0 3 3v4M4 21q4 5 16 5m8 0q12 0 16-5"/><rect x="20" y="23" width="8" height="7" rx="1.6"/>
         </svg>
         <span lang="en">Experience</span><span lang="zh-CN">实习经历</span>
       </h2>
@@ -201,30 +214,22 @@
 
     <section id="publications" class="glass panel" aria-labelledby="publications-title">
       <h2 id="publications-title">
-        <svg class="illustration" viewBox="0 0 48 44" aria-hidden="true">
-          <g transform="rotate(-8 24 22)">
-            <path fill="#66c9bc" d="M39 5H14a5 5 0 0 0-5 5v25a5 5 0 0 0 5 5h25Z"/>
-            <path fill="#fff8e8" d="M39 32H13a4 4 0 0 0 0 8h26q-3-4 0-8Z"/>
-            <path d="M16 6v25m6-12h10m-10 4h6" stroke-width="2"/>
-            <path fill="#ffda51" d="M26 5v10l4-3 4 3V5Z"/>
-          </g>
+        <svg class="illustration" viewBox="0 0 48 46" aria-hidden="true">
+          <path d="M24 12Q15 6 4 9v28q11-3 20 3 9-6 20-3V9q-11-3-20 3v28M11 17q3-1 7 1m-7 6q3-1 7 1m13-7q3-2 6-1m-6 8q3-2 6-1"/>
         </svg>
         <span lang="en">Publications</span><span lang="zh-CN">论文发表</span>
       </h2>
       <p class="coming"><span lang="en">I’ll share my selected papers here as they become available.</span><span lang="zh-CN">论文发表后，我会在这里分享代表作。</span></p>
-      <svg class="trail" viewBox="0 0 320 88" aria-hidden="true">
-        <path d="M4 71C61 36 73 76 126 52c69-31 16-65 4-29-12 38 59 73 140 23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-dasharray="4 8" stroke-width="2.5"/>
-        <g stroke="#253752" stroke-width="2.3" stroke-linejoin="round">
-          <path d="m247 34 61-24-23 47-12-15-9 11-1-15z" fill="#e9f6fe"/>
-          <path d="m263 38 45-28-35 32-9 11Z" fill="#79beef"/>
-          <path d="m273 42 35-32-23 47Z" fill="#a7dcff"/>
-        </g>
+      <svg class="trail" viewBox="0 0 300 88" aria-hidden="true">
+        <path d="M5 73 85 30l48 18 53-34 34 44 64-20M85 30 186 14l98 24" stroke="currentColor" stroke-width="1" fill="none" opacity=".53"/>
+        <g fill="currentColor"><circle cx="5" cy="73" r="2.5"/><circle cx="133" cy="48" r="3"/><circle cx="220" cy="58" r="2.5"/></g>
+        <use href="#i-star" x="78" y="21" width="14" height="18"/><use href="#i-star" x="177" y="3" width="18" height="22"/><use href="#i-star" x="279" y="31" width="10" height="14"/>
       </svg>
     </section>
   </main>
 
   <footer class="wrap">
-    <p><img src="images/field/ball.svg" alt="" width="22" height="22"> Xin Yin <span>·</span> 尹鑫</p>
+    <p><img src="images/field/eclipse.svg" alt="" width="22" height="22"> Xin Yin <span>·</span> 尹鑫</p>
     <a href="#about"><span lang="en">Back to top</span><span lang="zh-CN">返回顶部</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
   </footer>
 </body>

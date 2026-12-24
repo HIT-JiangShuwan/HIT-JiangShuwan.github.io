@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="gold" x1=".1" y1="0" x2=".6" y2="1">
+      <stop stop-color="#fff6c6"/><stop offset=".4" stop-color="#ffda73"/><stop offset="1" stop-color="#d99228"/>
+    </linearGradient>
+    <linearGradient id="night" x1=".3" x2=".5" y2="1"><stop stop-color="#425676"/><stop offset=".75" stop-color="#0c182c"/></linearGradient>
+  </defs>
+  <g transform="rotate(-23 24 24)">
+    <circle cx="24" cy="24" r="21.5" fill="url(#gold)"/>
+    <circle cx="24" cy="24" r="19" fill="url(#night)"/>
+    <path fill="#fff7d6" d="M5 25.7a19 19 0 0 0 38 0Z"/>
+    <path fill="url(#gold)" d="M11 10.1 17 6v10h14V6l6 4v13H11Z"/>
+    <path stroke="#061124" stroke-width="5" d="M5 24h38"/>
+    <circle cx="24" cy="24" r="8.8" fill="#061124"/>
+    <circle cx="24" cy="24" r="5.4" stroke="#f6ac2b" stroke-width="1.8" fill="#ffffef"/>
+  </g>
+</svg>
